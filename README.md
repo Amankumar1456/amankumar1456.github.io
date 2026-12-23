@@ -4,6 +4,7 @@ Personal portfolio of a forward deployed engineer: AI systems where the model wr
 
 ## What's on it
 
+- **Talk me into a bigger payout:** a small in-page demo of the site's thesis. The amount comes from a sample claim record; nothing typed in the chat can reach it. No model runs, and the page says so.
 - **Proof:** the RAGnarök claims assistant's live results (110/110 kit points, 38/39 grid, p95 1,296 ms, 0 errors), taken from the project's `SCORECARD.md` and `eval/live_metrics.json`.
 - **Projects:** RAGnarök, hackathon-harness, FDE Case Studio, SetuHaul, Biomedical hybrid RAG, plus programme work (CloudServe, Bellcourt, Sahyog Care). Each card says what is live, what is measured and what is not.
 - **Experience, education and contact.**
