@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aman Kumar portfolio</title>
+<meta name="claude:search" content="Personal portfolio site of a forward deployed engineer who builds AI systems where the model writes the words and code makes the decisions. It shows a flagship insurance claims assistant with its live scorecard, a hackathon eval harness, a case-analysis studio and earlier retrieval and agent projects, plus work history and contact links. Engineering datasheet look: cobalt title strip, white panels, Space Grotesk headings. Also a resume site, developer portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#000000,#eef1fb);--soft:light-dark(#3a3f4d,#b5bccd);
+--co:light-dark(#1240e0,#5b7cff);--strip:#1240e0;--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#c9d3f5,#2a3358);
+--hot:light-dark(#d9480f,#ff8a4c);--ok:light-dark(#1240e0,#7d97ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;letter-spacing:-.015em}
+h3{font-size:21px;font-weight:600;line-height:1.2}
+p{margin:0;max-width:68ch}
+a{color:var(--co);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+/* strip + nav */
+header{background:var(--strip);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+header b{font:700 18px "Space Grotesk",sans-serif;margin-right:auto}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:rgba(255,255,255,.14)}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p.lede{font-size:19px;color:var(--soft);margin-top:18px}
+.who{color:var(--co);font-weight:600;margin-bottom:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--co);font-weight:600;text-decoration:none}
+.btn.solid{background:var(--co);color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--soft);font-size:15px}
+.facts span b{color:var(--ink);font-weight:600}
+svg text{font-family:Inter,system-ui,sans-serif}
+.fig{background:var(--pale);border-radius:14px;padding:clamp(10px,2vw,20px)}
+.fig svg{display:block;width:100%;height:auto}
+/* proof */
+.proof{background:var(--pale)}
+.proof .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
+@media(max-width:880px){.proof .head{grid-template-columns:minmax(0,1fr)}}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.big{font:700 clamp(40px,5vw,60px)/1 "Space Grotesk",sans-serif;color:var(--co)}
+.big small{font-size:.42em;color:var(--soft);font-weight:500;margin-left:6px}
+.cap{color:var(--soft);font-size:15px;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:16px}
+.tiles i{aspect-ratio:1;border-radius:3px;background:var(--co)}
+.tiles i.miss{background:var(--hot)}
+.dots{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin-top:16px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--co)}
+.dots i.miss{background:var(--hot)}
+.bars{display:grid;gap:12px;margin-top:16px}
+.bar span{display:flex;justify-content:space-between;font-size:15px}
+.bar div{height:12px;background:var(--pale);border-radius:6px;margin-top:4px;overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--co)}
+.bar.warm div i{background:var(--hot)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+/* projects */
+.plist{display:grid;gap:18px;margin-top:28px}
+.proj{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 32px;border-top:2px solid var(--ink);padding-top:22px}
+@media(max-width:880px){.proj{grid-template-columns:minmax(0,1fr)}}
+.proj p{margin-top:10px}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:20px;border:1.5px solid var(--co);color:var(--co);margin-top:10px}
+.tag.wip{border-color:var(--hot);color:var(--hot)}
+.stack{color:var(--soft);font-size:15px;margin-top:10px}
+.proj ul{margin:0;padding-left:18px}
+.proj li{margin-bottom:6px}
+.proj li.caveat{color:var(--soft)}
+.plinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-weight:600}
+.plinks a{min-height:44px;display:inline-flex;align-items:center}
+.small .proj{border-top-width:1px}
+/* work */
+.work{background:var(--strip);color:#fff}
+.work h2,.work h3{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;margin-top:28px;border-top:2px solid rgba(255,255,255,.6)}
+.step{padding:18px 20px 0 0;position:relative}
+.step::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#fff}
+.step .when{opacity:.85;font-size:15px;margin-top:4px}
+.step ul{padding-left:18px;margin:10px 0 0}
+.step li{margin-bottom:6px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:40px}
+.edu p{opacity:.92}
+/* contact */
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer .fine{color:var(--soft);font-size:14px;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <b>Aman Kumar</b>
+    <nav aria-label="Sections">
+      <a href="#proof">Proof</a>
+      <a href="#projects">Projects</a>
+      <a href="#work">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="who">Forward deployed engineer, Bengaluru</p>
+      <h1>The model writes the words. Code makes the decisions.</h1>
+      <p class="lede">I build AI assistants for regulated businesses where a wrong number costs money. The language model handles the conversation; amounts, permissions and deadlines are computed in code, and every claim is tested before it ships.</p>
+      <div class="facts">
+        <span><b>4+ years</b> on insurance core systems at Sapiens</span>
+        <span><b>2</b> production go-lives for global insurers</span>
+        <span><b>IIT Roorkee</b> PGP in forward deployed engineering</span>
+      </div>
+      <div class="links">
+        <a class="btn solid" href="#projects">See the work</a>
+        <a class="btn" href="https://github.com/amankumar1456">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/amankumar1456">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="fig" aria-label="How one claims question is answered: code computes the amount, the approver and the deadline, and the model writes the reply around them with the deciding clause cited">
+      <svg viewBox="0 0 560 420" role="img">
+        <title>A claims question split across the boundary between model and code</title>
+        <!-- question -->
+        <g>
+          <rect x="20" y="24" width="300" height="64" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+          <path d="M44 88 l12 16 l8 -16z" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="45" y="86" width="18" height="4" fill="var(--bg)"/>
+          <text x="40" y="52" font-size="14" fill="var(--soft)">Example: a claims executive asks</text>
+          <text x="40" y="73" font-size="15" font-weight="600" fill="var(--ink)">How much is payable on this claim?</text>
+        </g>
+        <!-- boundary line -->
+        <line x1="280" y1="128" x2="280" y2="404" stroke="var(--co)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <text x="140" y="146" font-size="16" font-weight="700" fill="var(--co)" text-anchor="middle">Code decides</text>
+        <text x="420" y="146" font-size="16" font-weight="700" fill="var(--hot)" text-anchor="middle">Model talks</text>
+        <!-- ledger (code) -->
+        <g>
+          <rect x="34" y="172" width="220" height="196" rx="10" fill="var(--co)" opacity=".12"/>
+          <rect x="24" y="162" width="220" height="196" rx="10" fill="var(--bg)" stroke="var(--co)" stroke-width="2"/>
+          <rect x="24" y="162" width="220" height="34" rx="10" fill="var(--co)"/>
+          <rect x="24" y="182" width="220" height="14" fill="var(--co)"/>
+          <text x="40" y="184" font-size="14" font-weight="600" fill="#fff">Computed in Python</text>
+          <g font-size="14" fill="var(--ink)">
+            <text x="40" y="226">Payable amount</text><text x="228" y="226" text-anchor="end" font-weight="600">clause C8</text>
+            <line x1="40" y1="238" x2="228" y2="238" stroke="var(--line)"/>
+            <text x="40" y="262">Who may approve</text><text x="228" y="262" text-anchor="end" font-weight="600">by role</text>
+            <line x1="40" y1="274" x2="228" y2="274" stroke="var(--line)"/>
+            <text x="40" y="298">Intimation deadline</text><text x="228" y="298" text-anchor="end" font-weight="600">by circular</text>
+            <line x1="40" y1="310" x2="228" y2="310" stroke="var(--line)"/>
+            <text x="40" y="334">Who is asking</text><text x="228" y="334" text-anchor="end" font-weight="600">role check</text>
+          </g>
+        </g>
+        <!-- arrow across -->
+        <path d="M252 260 C 280 260, 290 250, 310 246" fill="none" stroke="var(--co)" stroke-width="2.5"/>
+        <path d="M306 238 l12 7 l-12 7z" fill="var(--co)"/>
+        <!-- reply bubble (model) -->
+        <g>
+          <rect x="316" y="172" width="224" height="150" rx="16" fill="var(--hot)" opacity=".12"/>
+          <rect x="310" y="166" width="224" height="150" rx="16" fill="var(--bg)" stroke="var(--hot)" stroke-width="2"/>
+          <g font-size="14" fill="var(--ink)">
+            <text x="328" y="196">Here is the payable amount,</text>
+            <text x="328" y="216">worked out under your</text>
+            <text x="328" y="236">policy's schedule.</text>
+            <text x="328" y="262" fill="var(--soft)">Deciding clause cited:</text>
+            <text x="328" y="282" font-weight="600">C8, motor policy wording</text>
+          </g>
+          <path d="M500 316 l14 20 l2 -20z" fill="var(--bg)" stroke="var(--hot)" stroke-width="2"/>
+          <rect x="501" y="312" width="14" height="6" fill="var(--bg)"/>
+        </g>
+        <text x="420" y="372" font-size="13" fill="var(--soft)" text-anchor="middle">The model only words the reply</text>
+        <text x="420" y="390" font-size="13" fill="var(--soft)" text-anchor="middle">around numbers it was given</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="band proof" id="proof">
+  <div class="wrap">
+    <div class="head">
+      <h2>RAGnarök claims assistant scored 110 of 110 on the live site</h2>
+      <p>Built in one night for the FDE Academy hiring hackathon, December 18 to 19, 2026. These results come from the repository's scorecard and live metrics, run against the deployed service on the final build.</p>
+    </div>
+    <div class="panels">
+      <div class="panel">
+        <div class="big">110<small>of 110 points</small></div>
+        <p class="cap">All 44 kit scenarios passed, across documents, database amounts, privacy and safety, tricky cases, messy media and retrieval at depth.</p>
+        <div class="tiles" id="tiles" aria-hidden="true"></div>
+      </div>
+      <div class="panel">
+        <div class="big">38<small>of 39 reworded questions</small></div>
+        <p class="cap">A test grid on four axes: who asks, what they want, which source wins and how it is phrased. The one miss was a Hinglish add-on question. The first fair run scored 32 of 39.</p>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
+      <div class="panel">
+        <div class="big">0<small>errors in 92 live requests</small></div>
+        <div class="bars">
+          <div class="bar"><span><span>Median answer (p50)</span><b>497 ms</b></span><div><i style="width:38%"></i></div></div>
+          <div class="bar"><span><span>Slowest 5% (p95)</span><b>1,296 ms</b></span><div><i style="width:100%"></i></div></div>
+          <div class="bar warm"><span><span>Score with the model switched off</span><b>70 of 110</b></span><div><i style="width:64%"></i></div></div>
+        </div>
+        <p class="cap">77 of the 92 answers needed no model call. The median is helped by caching.</p>
+      </div>
+    </div>
+    <p class="note">Weakest number, stated plainly: on held-out retrieval questions the right passage ranked first 40% of the time, and was in the model's context 100% of the time.</p>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="plist" id="plist"></div>
+    <h3 style="margin-top:48px">Programme and hackathon work</h3>
+    <p class="stack">Built on fictional or synthetic case packs for the FDE programme. Numbers come from small test sets.</p>
+    <div class="plist small" id="plist2"></div>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="steps" id="steps"></div>
+    <div class="edu">
+      <div><h3>Education</h3><p>IIT Roorkee: PGP in Forward Deployed Engineering and Applied AI Solutions, in progress.<br>FDE Academy: Forward Deployed Engineer Program.<br>VIT: B.Tech in Computer Science, 2018 to 2022, CGPA 8.50.</p></div>
+      <div><h3>Awards</h3><p>2024 WOW Award at Sapiens for a client go-live.<br>2nd place, Kaspersky SecurIT Cup 2020 (international), team lead.<br>3rd place, Smart India Hackathon 2020, team lead.</p></div>
+      <div><h3>Tools I use</h3><p>Python, Java, SQL, JavaScript. FastAPI, Spring Boot, Node.js. LangGraph, LangSmith, hybrid retrieval with BM25 and embeddings, evals. PostgreSQL, SQLite, Redis, Supabase. Docker, GitHub Actions, Render.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Building an AI system that has to be right?</h2>
+      <p style="margin-top:14px">I'm happy to walk through any of these projects, the trade-offs behind them, and what I'd do differently.</p>
+      <p class="fine">Email: amankumar1456@gmail.com</p>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="mailto:amankumar1456@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/amankumar1456">LinkedIn</a>
+      <a class="btn" href="https://github.com/amankumar1456">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('tiles').innerHTML=Array.from({length:44},()=>'<i></i>').join('');
+document.getElementById('dots').innerHTML=Array.from({length:39},(_,i)=>i===38?'<i class="miss"></i>':'<i></i>').join('');
+
+const main=[
+ {name:'RAGnarök claims assistant',tag:'Live',wip:false,
+  what:'An assistant for an insurer\u2019s motor claims desk. Customers, claims executives and managers ask in plain words, and it answers from policy wordings, manuals, circulars, scans and a live claims database, citing the clause behind every answer.',
+  stack:'Python, FastAPI, BM25 plus BGE-small embeddings, read-only SQLite, Redis cache, Supabase memory, Docker on Render',
+  points:['Amounts, approval authority and deadlines are computed in code, so it still scores 70 of 110 with the model switched off.','Role-based access, PII masking and handling of instructions planted in documents run before any query.','Audit trail, a review queue for low-confidence answers, a latency dashboard, and CI that fails any push scoring under 70 with the model off.'],
+  caveats:['Voice mode was added after the deadline and has not been tried on a real microphone.'],
+  links:[['Code','https://github.com/amankumar1456/fde-academy-hackathon-ragnarok'],['Live app','https://fde-academy-hackathon-ragnarok-x1s1.onrender.com'],['Ops dashboard','https://fde-academy-hackathon-ragnarok-x1s1.onrender.com/dashboard']]},
+ {name:'hackathon-harness',tag:'Built and tested, not public yet',wip:true,
+  what:'The eval-first loop I wish I had at the start of RAGnarök. It turns an event\u2019s brief and scorer into a checklist, a score log that flags any change that loses points, and a test grid, so a coding agent can tell at once when a change made things worse.',
+  stack:'Python standard library, command-line tool, prompts for coding agents',
+  points:['Replayed on the December 2026 hackathon kit: it found the instruction hidden for AI tools in the README template and put the deadlines at the top of the checklist.','A change that fixed one case but broke two was stopped, with the broken cases named.','The pairwise grid planner covers every pair of axis values. 21 unit tests pass.'],
+  caveats:['No live service was run in the replay. The overnight runner is untested on Windows.'],
+  links:[]},
+ {name:'FDE Case Studio',tag:'Private working demo',wip:true,
+  what:'Paste any client problem statement and it walks the case through 18 stages in 6 levels, from scoping to delivery plan, citing the source behind each step.',
+  stack:'Single-page app that calls Claude about 20 times per run and saves each case',
+  points:['Built on what I learned at FDE Academy and IIT Roorkee.','Any stage can be re-run without starting over.'],
+  caveats:['Its delivery estimates are illustrative. Walkthrough on request.'],
+  links:[]},
+ {name:'SetuHaul',tag:'Code public, evals not yet measured',wip:true,
+  what:'A chat agent that rebooks a delayed truck into a feasible dock slot. The model understands the driver; deterministic tools find, hold, revalidate and book the slot, and escalate to a person when capacity is contested.',
+  stack:'Python, LangGraph, Llama 3.3 70B via OpenRouter, FastAPI, Redis, Supabase, LangSmith, React',
+  points:['Fixed a double-booking race by replacing check-then-set with one atomic Redis hold that expires by itself.','A concurrency test suite and LangSmith traces show which session won each race.'],
+  caveats:['End-to-end task success and latency are not measured yet. The hosted demo has expired.'],
+  links:[['Code','https://github.com/amankumar1456/SetuHaul'],['Architecture walkthrough','https://claude.ai/artifact/7vu8RuFk5VFkj4K1QFto7e']]},
+ {name:'Biomedical hybrid RAG',tag:'Code public, re-run pending',wip:true,
+  what:'Cited answers over 40,181 PubMed passages. Keyword and semantic search run side by side and are merged by rank, and code checks that every cited passage was actually retrieved.',
+  stack:'Python, FastAPI, BM25, FAISS with S-PubMedBERT, reciprocal rank fusion, RAGAS',
+  points:['Built a fixed 100-query harness comparing four retrieval setups on Recall, MRR and nDCG.','Recall near 0.04 in every setup led me to the cause: the index held 3,000 of 40,181 passages. I fixed it and added a check that stops the service from starting on a mismatch.'],
+  caveats:['The re-run on the full index is pending, so there are no headline numbers yet.'],
+  links:[['Code','https://github.com/amankumar1456/biomedical-hybrid-rag']]}
+];
+const side=[
+ {name:'CloudServe support triage',tag:'FDE capstone',wip:true,
+  what:'A chat front end around a ticket triage pipeline for 500 tickets a week. The model proposes; code decides the lane.',
+  stack:'Python, TF-IDF with calibrated logistic regression, BM25, SQLite, Gemini, 455 tests',
+  points:['Intent accuracy 94.6% (473 of 500), right answer in the top 3 96.1% of the time, p95 1.72 s.'],
+  caveats:['Missed two targets: citation accuracy 86.2% against 95%, hallucination 14% against 5%.'],
+  links:[['Results dashboard','https://claude.ai/artifact/A2hKB3TdvHZ3AfjsArbuwJ']]},
+ {name:'Bellcourt rule resolver',tag:'Hackathon case',wip:true,
+  what:'For each prior-authorisation case it picks the rulebook in force on the date of service, starts the receipt clock and routes to a licensed person. It can recommend but has no path that denies a request.',
+  stack:'Interactive replay of a 30-case queue',
+  points:['Picked the governing source correctly in 59 of 60 held-out cases; passed 16 of 16 adversarial tests.'],
+  caveats:['Directional only: small samples on a fictional case pack.'],
+  links:[['Interactive replay','https://claude.ai/artifact/E3XbA4aUGQMSQgBGq1dGbS']]},
+ {name:'Sahyog Care',tag:'Course project',wip:true,
+  what:'A care platform on synthetic data where patients book appointments, doctors review records, and an AI assistant can suggest doctors but cannot book or approve anything.',
+  stack:'Next.js, FastAPI, Postgres with row-level security, LiteLLM, OpenTelemetry, one docker compose',
+  points:['Architecture review with the design decisions and the weakest points named.'],
+  caveats:['Never deployed, and no clinician-reviewed evaluation.'],
+  links:[['Architecture','https://claude.ai/artifact/99KGMJZBbpyCEKSypRdqi5']]}
+];
+const card=p=>'<article class="proj"><div><h3>'+esc(p.name)+'</h3><span class="tag'+(p.wip?' wip':'')+'">'+esc(p.tag)+'</span><p>'+esc(p.what)+'</p><p class="stack">'+esc(p.stack)+'</p></div><div><ul>'+p.points.map(x=>'<li>'+esc(x)+'</li>').join('')+p.caveats.map(x=>'<li class="caveat">'+esc(x)+'</li>').join('')+'</ul>'+(p.links.length?'<div class="plinks">'+p.links.map(([t,u])=>'<a href="'+esc(u)+'">'+esc(t)+'</a>').join('')+'</div>':'')+'</div></article>';
+document.getElementById('plist').innerHTML=main.map(card).join('');
+document.getElementById('plist2').innerHTML=side.map(card).join('');
+
+const jobs=[
+ {role:'Software Development Engineer II',org:'Sapiens, Life and Pension CoreSuite',when:'Aug 2025 to now, Bengaluru',pts:['Owned 10+ insurance modules (billing, collections, policy illustrations, commissions) in Java, Spring Boot and Hibernate for global clients.','Led triage and root-cause work on high-priority production issues to protect client SLAs, and coached juniors.']},
+ {role:'Associate Developer',org:'Sapiens, Life and Pension CoreSuite',when:'Jul 2022 to Aug 2025, Bengaluru',pts:['Led production go-lives for 2 global B2B insurance clients, both live. Took one over after the lead resigned and shipped the piece that decided go or no-go.','Integrated 15+ third-party and internal APIs; built Spring Boot services serving 10,000+ users.']},
+ {role:'Full Stack Developer Intern',org:'Hitwicket',when:'Jan to Jun 2022, Hyderabad',pts:['Supported monthly production releases and built Node.js and MongoDB backend services.']}
+];
+document.getElementById('steps').innerHTML=jobs.map(j=>'<div class="step"><h3>'+esc(j.role)+'</h3><div class="when">'+esc(j.org)+'<br>'+esc(j.when)+'</div><ul>'+j.pts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+
+addEventListener('claude:export',e=>e.detail.setRows('#plist',main.concat(side).map(p=>({Project:p.name,Status:p.tag,What:p.what,Stack:p.stack,Results:p.points.concat(p.caveats).join(' '),Links:p.links.map(l=>l[1]).join(' ')}))));
+}
+</script>
+</body>
+</html>
